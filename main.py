@@ -11,10 +11,13 @@ import os
 
 ENTRY = "I asked for water. You gave me a podcast about self-care and a spray bottle of lies."
 
+MAX_LEN = 140  # keep the line short: a single line, at most 140 characters
+
 
 def main() -> None:
-    text = ENTRY
-    assert 1 <= len(text) <= 140, f"entry must be 1-140 chars, got {len(text)}"
+    text = ENTRY.strip()
+    assert text, "entry must not be blank"
+    assert 1 <= len(text) <= MAX_LEN, f"entry must be 1-{MAX_LEN} chars, got {len(text)}"
     assert "\n" not in text, "entry must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
